@@ -1,0 +1,25 @@
+name: Bug report
+description: Something in a starter doesn't work as it should
+labels: [bug]
+body:
+  - type: dropdown
+    id: starter
+    attributes:
+      label: Which starter?
+      options: [3D Product Viewer, Focus Timer, Landing Page]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 131 on Android
+    validations:
+      required: true

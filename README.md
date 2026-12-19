@@ -46,7 +46,7 @@ git clone https://github.com/Octastrand/octastrand-starters.git
 cd octastrand-starters
 ```
 
-Then open any starter's `index.html` in your browser. To serve the folder locally instead:
+Then open `index.html` at the top of the folder for the gallery, or any starter's own `index.html`. To serve the folder locally instead:
 
 ```bash
 python3 -m http.server 8000

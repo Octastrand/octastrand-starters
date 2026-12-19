@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/Octastrand/octastrand-starters/security
+    about: Please report security problems privately, not in an issue.
+  - name: OctaStrand platform
+    url: https://octastrand.ai
+    about: Questions about the OctaStrand platform itself.

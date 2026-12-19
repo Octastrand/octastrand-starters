@@ -1,0 +1,11 @@
+name: Idea for a starter
+description: Suggest a new starter or an improvement to one
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What should the starter do, and who would use it?
+    validations:
+      required: true

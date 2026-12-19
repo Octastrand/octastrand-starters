@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OctaStrand Starters</title>
+<meta name="description" content="Single-file web apps in the style OctaStrand builds. Open one and it runs.">
+<link rel="icon" href="assets/logo.png">
+<style>
+  :root { --bg: #060a14; --card: #0e1628; --ink: #e8edf7; --muted: #8b97ad; --a: #5ee0c8; --b: #b48cff; --c: #ff6b9d; }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; background: radial-gradient(900px 500px at 80% -10%, #b48cff22, transparent 60%), radial-gradient(700px 400px at 0% 10%, #5ee0c81c, transparent 60%), var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; }
+  .wrap { width: min(1100px, 90vw); margin: 0 auto; padding: 56px 0 40px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+  header img { width: 56px; height: 56px; border-radius: 14px; }
+  h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; letter-spacing: -.02em; background: linear-gradient(90deg, var(--a), var(--b), var(--c)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 56ch; margin: -20px 0 40px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  a.card { display: block; text-decoration: none; color: inherit; background: var(--card); border: 1px solid #ffffff12; border-radius: 20px; overflow: hidden; transition: transform .25s, border-color .25s, box-shadow .25s; }
+  a.card:hover, a.card:focus-visible { transform: translateY(-4px); border-color: #5ee0c866; box-shadow: 0 16px 40px #5ee0c81a; outline: none; }
+  .card img { display: block; width: 100%; aspect-ratio: 36 / 22; }
+  .card div { padding: 18px 20px 22px; }
+  .card h2 { font-size: 19px; margin-bottom: 4px; }
+  .card p { color: var(--muted); font-size: 15px; }
+  .tag { display: inline-block; margin-top: 12px; font-size: 12px; letter-spacing: .06em; color: var(--a); text-transform: uppercase; }
+  footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid #ffffff12; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  footer a { color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { a.card { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="assets/logo.png" alt="OctaStrand logo"><h1>OctaStrand Starters</h1></header>
+  <p class="lead">Single-file web apps in the style OctaStrand builds. Pick one to open it, then copy it and make it yours.</p>
+  <main class="grid">
+    <a class="card" href="3d-product-viewer/index.html"><img src="assets/preview-3d.svg" alt=""><div><h2>3D Product Viewer</h2><p>A real Three.js scene. Drag to rotate, pinch or scroll to zoom, switch colors.</p><span class="tag">Three.js r128</span></div></a>
+    <a class="card" href="focus-timer/index.html"><img src="assets/preview-timer.svg" alt=""><div><h2>Focus Timer</h2><p>Focus and break modes, a progress ring and today's sessions saved in the browser.</p><span class="tag">No dependencies</span></div></a>
+    <a class="card" href="landing-page/index.html"><img src="assets/preview-landing.svg" alt=""><div><h2>Landing Page</h2><p>Drifting background light and cards that reveal as you scroll.</p><span class="tag">No dependencies</span></div></a>
+  </main>
+  <footer><span>Created by OctaStrand, built with Claude. MIT licensed.</span><span><a href="https://octastrand.ai">octastrand.ai</a> · <a href="https://github.com/Octastrand/octastrand-starters">Source on GitHub</a></span></footer>
+</div>
+</body>
+</html>
