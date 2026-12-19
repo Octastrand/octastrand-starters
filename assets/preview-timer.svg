@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" viewBox="0 0 360 220" role="img" aria-label="Focus Timer preview">
+<rect width="360" height="220" rx="16" fill="#0a0f1c"/>
+<rect x="110" y="14" width="140" height="192" rx="18" fill="#111a2e" stroke="#ffffff14"/>
+<rect x="126" y="28" width="40" height="16" rx="8" fill="#b48cff"/><rect x="170" y="28" width="30" height="16" rx="8" fill="none" stroke="#ffffff2a"/><rect x="204" y="28" width="30" height="16" rx="8" fill="none" stroke="#ffffff2a"/>
+<circle cx="180" cy="110" r="46" fill="none" stroke="#ffffff12" stroke-width="7"/>
+<circle cx="180" cy="110" r="46" fill="none" stroke="#b48cff" stroke-width="7" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 180 110)"><animate attributeName="stroke-dashoffset" values="289;0" dur="6s" repeatCount="indefinite"/></circle>
+<text x="180" y="119" fill="#e8edf7" font-size="26" font-weight="600" text-anchor="middle" font-family="-apple-system,'Segoe UI',sans-serif">25:00</text>
+<rect x="130" y="172" width="48" height="20" rx="7" fill="#b48cff"/><rect x="184" y="172" width="48" height="20" rx="7" fill="#ffffff12"/>
+</svg>

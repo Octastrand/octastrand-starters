@@ -1,16 +1,16 @@
 <div align="center">
 
-<a href="https://octastrand.ai"><img src="assets/logo.png" width="112" alt="OctaStrand logo"></a>
+<a href="https://octastrand.ai"><img src="assets/banner.svg" width="100%" alt="OctaStrand Starters: single-file web apps. Open one and it runs."></a>
 
-# OctaStrand Starters
+<br>
 
-**Single-file web apps in the style [OctaStrand](https://octastrand.ai) builds. Open one and it runs.**
+[![License: MIT](https://img.shields.io/badge/license-MIT-5ee0c8?style=for-the-badge)](LICENSE)
+[![No build step](https://img.shields.io/badge/build%20step-none-b48cff?style=for-the-badge)](#run-a-starter)
+[![Three.js](https://img.shields.io/badge/three.js-r128-ff6b9d?style=for-the-badge&logo=threedotjs&logoColor=white)](3d-product-viewer/index.html)
+[![Mobile ready](https://img.shields.io/badge/mobile-ready-ffb347?style=for-the-badge)](#what-every-starter-follows)
+[![Website](https://img.shields.io/badge/octastrand.ai-visit-6bb8ff?style=for-the-badge)](https://octastrand.ai)
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-5ee0c8.svg)](LICENSE)
-[![No build step](https://img.shields.io/badge/build%20step-none-b48cff.svg)](#run-a-starter)
-[![Made with OctaStrand](https://img.shields.io/badge/made%20with-OctaStrand-e8a865.svg)](https://octastrand.ai)
-
-[Website](https://octastrand.ai) · [The starters](#the-starters) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+**[Website](https://octastrand.ai)** · **[The starters](#the-starters)** · **[Run one](#run-a-starter)** · **[Contributing](CONTRIBUTING.md)** · **[Security](SECURITY.md)**
 
 </div>
 
@@ -22,11 +22,20 @@ Use them to learn, as a base for your own project, or to see the kind of app Oct
 
 ## The starters
 
-| Starter | What it shows | Dependencies |
-| --- | --- | --- |
-| [**3D Product Viewer**](3d-product-viewer/index.html) | A real 3D scene. Drag to rotate, pinch or scroll to zoom, switch colors. | Three.js r128 (cdnjs) |
-| [**Focus Timer**](focus-timer/index.html) | Focus and break modes, a progress ring, and today's session count saved in the browser. | None |
-| [**Landing Page**](landing-page/index.html) | A product landing page with soft background motion and cards that reveal as you scroll. | None |
+<table>
+<tr>
+<td width="33%" align="center"><a href="3d-product-viewer/index.html"><img src="assets/preview-3d.svg" width="100%" alt="3D Product Viewer preview"></a></td>
+<td width="33%" align="center"><a href="focus-timer/index.html"><img src="assets/preview-timer.svg" width="100%" alt="Focus Timer preview"></a></td>
+<td width="33%" align="center"><a href="landing-page/index.html"><img src="assets/preview-landing.svg" width="100%" alt="Landing Page preview"></a></td>
+</tr>
+<tr>
+<td valign="top"><h3>🧊 3D Product Viewer</h3>A real Three.js scene. Drag to rotate, pinch or scroll to zoom, and switch colors live.<br><br><sub>Three.js r128 from cdnjs</sub></td>
+<td valign="top"><h3>⏱️ Focus Timer</h3>Focus and break modes, a progress ring, a soft chime, and today's sessions saved in the browser.<br><br><sub>No dependencies</sub></td>
+<td valign="top"><h3>🚀 Landing Page</h3>A product page with drifting background light and cards that reveal as you scroll.<br><br><sub>No dependencies</sub></td>
+</tr>
+</table>
+
+<sub>The pictures above are animated previews drawn for this page. Open a starter to see the real app.</sub>
 
 ## Run a starter
 
@@ -68,16 +77,25 @@ Change the text, swap the 3D shape for your own product, or add sections to the 
 
 ## What every starter follows
 
-- One file, no build step.
-- Pinned library versions only.
-- Works on touch screens and respects reduced motion.
-- Labeled buttons, visible focus and readable contrast.
+| | Rule | Why |
+| :---: | --- | --- |
+| 📄 | One file, no build step | Open it and it runs |
+| 📌 | Pinned library versions | It keeps working years from now |
+| 📱 | Touch and small screens | Works on any phone |
+| 🌗 | Respects reduced motion | Comfortable for everyone |
+| ♿ | Labels, focus and contrast | Usable with a keyboard or screen reader |
 
 These rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## About OctaStrand
 
-[OctaStrand](https://octastrand.ai) is an AI platform where eight AI minds work on your request together: a router, a research analyst, a copywriter, a coder, an integration expert, a logic and math mind, a designer and a synthesis auditor. Describe an app or a site and OctaStrand builds it with its own live link. You can download the code at any time and host it wherever you like.
+[OctaStrand](https://octastrand.ai) is an AI platform where eight AI minds work on your request together.
+
+| 🧭 Router | 🔎 Research Analyst | ✍️ Copywriter | 💻 Coder |
+| :---: | :---: | :---: | :---: |
+| **🔌 Integration Expert** | **🧮 Logic and Math** | **🎨 Designer** | **🧪 Synthesis Auditor** |
+
+Describe an app or a site and OctaStrand builds it with its own live link, in real 3D when you ask for it. You can download the code at any time and host it wherever you like.
 
 ## Contributing
 
@@ -86,3 +104,12 @@ Bug reports, ideas and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIB
 ## License
 
 [MIT](LICENSE) © 2026 OctaStrand
+
+<div align="center">
+<br>
+
+**Created by OctaStrand, built with Claude.**
+
+<sub>If these starters help you, a ⭐ helps other people find them.</sub>
+
+</div>

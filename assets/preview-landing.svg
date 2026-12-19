@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" viewBox="0 0 360 220" role="img" aria-label="Landing Page preview">
+<defs><radialGradient id="g"><stop offset="0" stop-color="#e8a865" stop-opacity=".25"/><stop offset="1" stop-color="#e8a865" stop-opacity="0"/></radialGradient></defs>
+<rect width="360" height="220" rx="16" fill="#0b0d12"/>
+<ellipse cx="250" cy="60" rx="120" ry="60" fill="url(#g)"><animate attributeName="cx" values="260;200;260" dur="8s" repeatCount="indefinite"/></ellipse>
+<rect x="20" y="16" width="70" height="8" rx="4" fill="#f3efe8"/><rect x="250" y="16" width="40" height="8" rx="4" fill="#a39d93"/><rect x="298" y="16" width="40" height="8" rx="4" fill="#a39d93"/>
+<rect x="20" y="48" width="200" height="16" rx="4" fill="#f3efe8"/><rect x="20" y="70" width="160" height="16" rx="4" fill="#f3efe8"/>
+<rect x="20" y="96" width="220" height="7" rx="3" fill="#a39d93"/><rect x="20" y="108" width="180" height="7" rx="3" fill="#a39d93"/>
+<rect x="20" y="124" width="90" height="22" rx="7" fill="#e8a865"/>
+<g><rect x="20" y="160" width="100" height="46" rx="10" fill="#14171f"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.2;.9;1" dur="5s" repeatCount="indefinite"/></rect>
+<rect x="130" y="160" width="100" height="46" rx="10" fill="#14171f"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.1;.3;.9;1" dur="5s" repeatCount="indefinite"/></rect>
+<rect x="240" y="160" width="100" height="46" rx="10" fill="#14171f"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.2;.4;.9;1" dur="5s" repeatCount="indefinite"/></rect></g>
+</svg>

@@ -91,11 +91,13 @@
 
   addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm) vel = 0;
   const clock = new THREE.Clock();
   (function loop() {
     const t = clock.getElapsedTime();
-    if (!dragging) { yaw += vel; vel += (0.004 - vel) * 0.02; }
-    product.position.y = Math.sin(t * 1.2) * 0.06;
+    if (!dragging) { yaw += vel; vel += ((calm ? 0 : 0.004) - vel) * 0.02; }
+    product.position.y = calm ? 0 : Math.sin(t * 1.2) * 0.06;
     camera.position.set(Math.sin(yaw) * Math.cos(pitch) * distance, Math.sin(pitch) * distance, Math.cos(yaw) * Math.cos(pitch) * distance);
     camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);

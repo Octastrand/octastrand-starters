@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" viewBox="0 0 360 220" role="img" aria-label="3D Product Viewer preview">
+<defs><radialGradient id="b" cx=".5" cy=".3"><stop offset="0" stop-color="#13203a"/><stop offset="1" stop-color="#070b14"/></radialGradient>
+<linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#2a8f80"/><stop offset=".45" stop-color="#7ff0dc"/><stop offset="1" stop-color="#1f6b60"/>
+<animateTransform attributeName="gradientTransform" type="translate" values="-.4 0;.4 0;-.4 0" dur="4s" repeatCount="indefinite"/></linearGradient></defs>
+<rect width="360" height="220" rx="16" fill="url(#b)"/>
+<ellipse cx="180" cy="178" rx="70" ry="10" fill="#5ee0c8" fill-opacity=".12"/>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" repeatCount="indefinite"/>
+<rect x="136" y="54" width="88" height="112" rx="6" fill="url(#s)"/>
+<rect x="136" y="94" width="88" height="62" fill="#0b1222" fill-opacity=".85"/>
+<ellipse cx="180" cy="54" rx="44" ry="10" fill="#9ff5e6"/><ellipse cx="180" cy="54" rx="34" ry="6" fill="none" stroke="#111827" stroke-width="4"/>
+<rect x="133" y="164" width="94" height="8" rx="3" fill="#111827"/></g>
+<text x="180" y="206" fill="#8b97ad" font-size="11" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" letter-spacing="1">DRAG TO ROTATE · PINCH TO ZOOM</text>
+<g font-family="-apple-system,'Segoe UI',sans-serif"><circle cx="300" cy="40" r="7" fill="#5ee0c8"/><circle cx="300" cy="62" r="7" fill="#b48cff"/><circle cx="300" cy="84" r="7" fill="#ff8a6b"/><circle cx="300" cy="106" r="7" fill="#e8edf7"/></g>
+</svg>
