@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus Timer</title>
+<style>
+  :root { --bg: #0a0f1c; --card: #111a2e; --ink: #e8edf7; --muted: #8b97ad; --accent: #b48cff; }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .card { width: min(360px, 92vw); padding: 32px 28px; border-radius: 24px; background: var(--card); border: 1px solid #ffffff14; text-align: center; }
+  .modes { display: flex; gap: 6px; justify-content: center; margin-bottom: 24px; }
+  .modes button { padding: 8px 14px; border-radius: 999px; border: 1px solid #ffffff1f; background: none; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; }
+  .modes button[aria-pressed="true"] { background: var(--accent); color: #140a2a; border-color: transparent; }
+  .ring { position: relative; width: 240px; height: 240px; margin: 0 auto 24px; }
+  svg { transform: rotate(-90deg); }
+  circle { fill: none; stroke-width: 10; }
+  .track { stroke: #ffffff12; }
+  .bar { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset .3s linear; }
+  .time { position: absolute; inset: 0; display: grid; place-items: center; font-size: 52px; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .controls { display: flex; gap: 10px; justify-content: center; }
+  .controls button { min-width: 110px; padding: 12px 18px; border-radius: 14px; border: none; font: inherit; font-weight: 600; cursor: pointer; }
+  #start { background: var(--accent); color: #140a2a; }
+  #reset { background: #ffffff12; color: var(--ink); }
+  button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .done { margin-top: 18px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="modes" role="group" aria-label="Mode">
+    <button data-min="25" aria-pressed="true">Focus</button>
+    <button data-min="5" aria-pressed="false">Short break</button>
+    <button data-min="15" aria-pressed="false">Long break</button>
+  </div>
+  <div class="ring">
+    <svg width="240" height="240" viewBox="0 0 240 240" aria-hidden="true">
+      <circle class="track" cx="120" cy="120" r="108"/>
+      <circle class="bar" cx="120" cy="120" r="108"/>
+    </svg>
+    <div class="time" id="time" aria-live="polite">25:00</div>
+  </div>
+  <div class="controls">
+    <button id="start">Start</button>
+    <button id="reset">Reset</button>
+  </div>
+  <p class="done" id="done">Sessions done today: 0</p>
+</main>
+<script>
+  const C = 2 * Math.PI * 108;
+  const bar = document.querySelector('.bar');
+  bar.style.strokeDasharray = C;
+  const timeEl = document.getElementById('time'), startBtn = document.getElementById('start');
+  const today = new Date().toDateString();
+  const saved = JSON.parse(localStorage.getItem('focus-timer') || '{}');
+  let done = saved.day === today ? saved.done : 0;
+  let total = 25 * 60, left = total, timer = null, endAt = 0;
+
+  function show() {
+    const m = Math.floor(left / 60), s = Math.floor(left % 60);
+    timeEl.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    bar.style.strokeDashoffset = C * (1 - left / total);
+    document.title = timer ? `${timeEl.textContent} · Focus Timer` : 'Focus Timer';
+    document.getElementById('done').textContent = `Sessions done today: ${done}`;
+  }
+  function beep() {
+    try { const a = new AudioContext(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 660; g.gain.value = 0.15; o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + 0.4); } catch (e) {}
+  }
+  function stop() { clearInterval(timer); timer = null; startBtn.textContent = 'Start'; }
+  function tick() {
+    left = Math.max(0, (endAt - Date.now()) / 1000);
+    if (left === 0) {
+      stop();
+      if (total === 25 * 60) { done++; localStorage.setItem('focus-timer', JSON.stringify({ day: today, done })); }
+      beep();
+    }
+    show();
+  }
+  startBtn.addEventListener('click', () => {
+    if (timer) { stop(); show(); return; }
+    if (left === 0) left = total;
+    endAt = Date.now() + left * 1000;
+    timer = setInterval(tick, 250); startBtn.textContent = 'Pause'; show();
+  });
+  document.getElementById('reset').addEventListener('click', () => { stop(); left = total; show(); });
+  document.querySelectorAll('.modes button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+    stop(); total = left = btn.dataset.min * 60; show();
+  }));
+  show();
+</script>
+</body>
+</html>
