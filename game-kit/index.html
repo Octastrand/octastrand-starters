@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OctaStrand Game Kit: demo</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0e141b;color:#f2f5f7;font:500 16px/1.45 system-ui,sans-serif}
+canvas{position:fixed;inset:0;display:block;touch-action:none}
+#bar{position:fixed;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;gap:12px;flex-wrap:wrap;align-items:center;pointer-events:none}
+#bar button{pointer-events:auto;min-height:48px;padding:0 20px;border:0;border-radius:10px;font:600 16px system-ui,sans-serif;background:#f2f5f7;color:#0e141b;cursor:pointer}
+#bar button.quiet{background:#0e141bcc;color:#f2f5f7}
+#bar button:focus-visible{outline:3px solid #ffb347;outline-offset:3px}
+#note{position:fixed;left:16px;top:max(16px,env(safe-area-inset-top));max-width:34ch;text-shadow:0 1px 6px #000a}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/","@dimforge/rapier3d-compat":"https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/dist/rapier.mjs","three.quarks":"./quarks.js","postprocessing":"./postprocessing.js","howler":"./howler.js","octa-sky":"./clouds.js"}}</script>
+</head>
+<body>
+<p id="note">Tap the wall to fire a rocket.</p>
+<div id="bar"><button id="again">Build the wall again</button><button id="sky" class="quiet">Turn on real clouds</button></div>
+<script type="module">
+import * as THREE from 'three';
+import RAPIER from '@dimforge/rapier3d-compat';
+import { EffectComposer, RenderPass, EffectPass, BloomEffect, SMAAEffect, VignetteEffect, ToneMappingEffect, ToneMappingMode } from 'postprocessing';
+import { BatchedRenderer, ParticleSystem, ConeEmitter, SphereEmitter, ConstantValue, IntervalValue, ColorRange, SizeOverLife, ColorOverLife, Gradient, PiecewiseBezier, Bezier, ApplyForce, RenderMode, Vector4 as QVec4 } from 'three.quarks';
+import { Howl } from 'howler';
+
+const note = document.getElementById('note');
+try {
+  await RAPIER.init();
+  const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', stencil: false }); renderer.shadowMap.enabled = true; renderer.toneMapping = THREE.NoToneMapping; document.body.prepend(renderer.domElement);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(52, 1, 0.1, 30000); camera.position.set(6.5, 3.2, 11); camera.lookAt(0, 2.2, 0); scene.background = new THREE.Color(0xa9b8c4); scene.fog = new THREE.Fog(0xa9b8c4, 25, 90);
+  const hemi = new THREE.HemisphereLight(0xcfe0f0, 0x6b5a48, 1.3), sun = new THREE.DirectionalLight(0xffe2bd, 3.4); sun.position.set(8, 9, 6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 }); sun.shadow.bias = -0.0005; scene.add(hemi, sun);
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(120, 48).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x77736a, roughness: 0.95 })); ground.receiveShadow = true; scene.add(ground);
+
+  // Rapier: every brick is a real body
+  const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 }); world.createCollider(RAPIER.ColliderDesc.cuboid(120, 0.5, 120).setTranslation(0, -0.5, 0).setFriction(0.9));
+  const W = 11, H = 15, S = [0.62, 0.30, 0.34], N = W * H, bricks = new THREE.InstancedMesh(new THREE.BoxGeometry(...S), new THREE.MeshStandardMaterial({ roughness: 0.9 }), N); bricks.castShadow = bricks.receiveShadow = true; bricks.frustumCulled = false; scene.add(bricks);
+  const bodies = [], home = [], tint = new THREE.Color(); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const p = { x: (x - W / 2 + 0.5 + (y % 2 ? 0.25 : -0.25)) * S[0] * 1.01, y: S[1] * (y + 0.5), z: 0 }, b = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(p.x, p.y, p.z)); world.createCollider(RAPIER.ColliderDesc.cuboid(S[0] / 2, S[1] / 2, S[2] / 2).setFriction(0.85).setRestitution(0.05).setDensity(1.8), b); b.sleep(); bricks.setColorAt(bodies.length, tint.setHSL(0.035 + Math.random() * 0.02, 0.42, 0.30 + Math.random() * 0.1)); bodies.push(b); home.push(p); }
+
+  // three.quarks: fire, smoke and sparks
+  const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, '#fff'); r.addColorStop(0.4, '#ffffff99'); r.addColorStop(1, '#fff0'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const batch = new BatchedRenderer(); scene.add(batch); const fade = (a, b, from = 1) => new ColorOverLife(new Gradient([[new THREE.Vector3(...a), 0], [new THREE.Vector3(...b), 1]], [[from, 0], [from * 0.7, 0.4], [0, 1]]));
+  const burst = (at, o) => { const p = new ParticleSystem({ duration: 1, looping: false, startLife: new IntervalValue(...o.life), startSpeed: new IntervalValue(...o.speed), startSize: new IntervalValue(...o.size), startColor: new ColorRange(new QVec4(1, 1, 1, 1), new QVec4(1, 1, 1, 1)), worldSpace: true, emissionOverTime: new ConstantValue(0), emissionBursts: [{ time: 0, count: new ConstantValue(o.count), cycle: 1, interval: 0, probability: 1 }], shape: new SphereEmitter({ radius: 0.25 }), material: new THREE.MeshBasicMaterial({ map: dot, transparent: true, depthWrite: false, toneMapped: false, blending: o.glow ? THREE.AdditiveBlending : THREE.NormalBlending }), renderMode: o.streak ? RenderMode.StretchedBillBoard : RenderMode.BillBoard, rendererEmitterSettings: o.streak ? { speedFactor: 0.05, lengthFactor: 1 } : {}, renderOrder: o.glow ? 2 : 1, autoDestroy: true }); for (const b of o.do) p.addBehavior(b); p.emitter.position.copy(at); scene.add(p.emitter); batch.addSystem(p); };
+  const grow = new SizeOverLife(new PiecewiseBezier([[new Bezier(0.4, 0.9, 1.1, 1.3), 0]])), down = new ApplyForce(new THREE.Vector3(0, -1, 0), new ConstantValue(9)), up = new ApplyForce(new THREE.Vector3(0, 1, 0), new ConstantValue(0.8));
+
+  // Howler plays a boom made here, so there is no sound file to load
+  const boom = (() => { const R = 22050, n = R * 1.3 | 0, v = new DataView(new ArrayBuffer(44 + n * 2)), s = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0))); s(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); s(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, R, true); v.setUint32(28, R * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, 'data'); v.setUint32(40, n * 2, true); let l = 0; for (let i = 0; i < n; i++) { const t = i / R; l += (Math.random() * 2 - 1 - l) * (0.5 * Math.exp(-t * 7) + 0.02); v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, (l * 2.4 + Math.sin(t * 280 * Math.exp(-t * 2)) * 0.5) * Math.exp(-t * 4))) * 32000, true); } let b = ''; new Uint8Array(v.buffer).forEach(c => { b += String.fromCharCode(c); }); return new Howl({ src: ['data:audio/wav;base64,' + btoa(b)], volume: 0.8 }); })();
+
+  const v = new THREE.Vector3(); let shake = 0;
+  function blast(at, power = 9, reach = 2.1) { for (const b of bodies) { const t = b.translation(), d = v.set(t.x - at.x, t.y - at.y, t.z - at.z), l = d.length(); if (l > reach) continue; const k = b.mass() * power * (1 - l / reach); d.normalize(); b.applyImpulse({ x: d.x * k, y: (d.y + 0.35) * k, z: (d.z - 0.9) * k }, true); b.applyTorqueImpulse({ x: (Math.random() - 0.5) * k * 0.1, y: (Math.random() - 0.5) * k * 0.1, z: (Math.random() - 0.5) * k * 0.1 }, true); }
+    burst(at, { count: 26, life: [0.25, 0.55], speed: [1, 5], size: [0.9, 2.2], glow: true, do: [grow, fade([3, 1.7, 0.6], [1.2, 0.2, 0.03], 0.8)] }); burst(at, { count: 70, life: [0.4, 1.3], speed: [5, 14], size: [0.04, 0.09], glow: true, streak: true, do: [down, fade([4, 2.4, 0.9], [2, 0.5, 0.1])] }); burst(at, { count: 34, life: [1.2, 2.8], speed: [0.6, 3], size: [1.2, 2.6], do: [grow, up, fade([0.30, 0.27, 0.24], [0.5, 0.48, 0.46], 0.5)] }); boom.play(); shake = 1; }
+  const reset = () => bodies.forEach((b, i) => { b.setTranslation(home[i], false); b.setRotation({ x: 0, y: 0, z: 0, w: 1 }, false); b.setLinvel({ x: 0, y: 0, z: 0 }, false); b.setAngvel({ x: 0, y: 0, z: 0 }, false); b.sleep(); });
+
+  // postprocessing: bloom, tone, soft edges
+  let composer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType }), sky = null; composer.addPass(new RenderPass(scene, camera)); composer.addPass(new EffectPass(camera, new BloomEffect({ intensity: 0.9, luminanceThreshold: 1.1, mipmapBlur: true }), new VignetteEffect({ darkness: 0.45 }), new ToneMappingEffect({ mode: ToneMappingMode.AGX }), new SMAAEffect()));
+  const size = () => { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75)); (sky ?? composer).setSize(w, h); camera.aspect = w / h; camera.fov = w < h ? 74 : 52; camera.updateProjectionMatrix(); }; addEventListener('resize', size); size();
+  document.getElementById('again').onclick = reset;
+  document.getElementById('sky').onclick = async e => { const b = e.currentTarget; if (sky) { sky.dispose(); sky = null; hemi.visible = sun.visible = true; scene.background = new THREE.Color(0xa9b8c4); scene.fog = new THREE.Fog(0xa9b8c4, 25, 90); b.textContent = 'Turn on real clouds'; renderer.toneMappingExposure = 1; size(); return; } b.disabled = true; b.textContent = 'Making the sky'; try { const { createSky } = await import('octa-sky'); scene.background = scene.fog = null; hemi.visible = sun.visible = false; sky = await createSky(renderer, scene, camera, { sunHeight: 24, sunTurn: 60, coverage: 0.4, quality: 'low' }); size(); b.textContent = 'Turn off real clouds'; } catch (err) { b.textContent = 'Clouds need a newer device'; console.error(err); hemi.visible = sun.visible = true; } b.disabled = false; };
+  const ray = new THREE.Raycaster(), at = new THREE.Vector2(); renderer.domElement.addEventListener('pointerdown', e => { at.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(at, camera); bricks.computeBoundingSphere(); const hit = ray.intersectObjects([bricks, ground])[0]; if (hit) { blast(hit.point); note.hidden = true; } });
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), eye = camera.position.clone(); let last = performance.now(), left = 0;
+  const frame = (dt = 0) => { left = Math.min(left + dt, 0.1); while (left >= 1 / 60) { world.step(); left -= 1 / 60; } bodies.forEach((b, i) => { const t = b.translation(), r = b.rotation(); bricks.setMatrixAt(i, M.compose(P.set(t.x, t.y, t.z), Q.set(r.x, r.y, r.z, r.w), one)); }); bricks.instanceMatrix.needsUpdate = true; batch.update(dt); shake *= Math.exp(-dt * 5); camera.position.copy(eye).add(v.set((Math.random() - 0.5) * shake * 0.14, (Math.random() - 0.5) * shake * 0.14, 0)); (sky ?? composer).render(dt); };
+  window.kit = { blast, frame, reset, THREE, stop: () => renderer.setAnimationLoop(null) };
+  renderer.setAnimationLoop(now => { const dt = Math.min((now - last) / 1000, 0.05); last = now; frame(dt); });
+} catch (err) { console.error(err); note.textContent = 'This demo needs a browser with WebGL 2.'; }
+</script>
+</body>
+</html>
